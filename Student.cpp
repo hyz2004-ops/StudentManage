@@ -7,10 +7,6 @@ StudentManage::StudentManage()
     //初始化,并自动从文件中读取数据
     loadChangeFromFile();
 
-    if(stuCount == 0)
-    {
-        initStuInfo();
-    }
 }
 
 StudentManage::~StudentManage()
@@ -32,9 +28,12 @@ void StudentManage::showMenu()
 	cout << "6.读取sudent.txt文件" << endl;
     cout << "7.读取delete.txt文件" << endl;
     cout << "8.清空delete.txt和delete.txt文件" << endl;
+    cout << "9.初始化学生成绩" << endl;
     cout << "0.退出系统 " << endl;
     cout << endl;
 }
+
+
 
 //初始化学生信息,并将信息写入文件student.txt
 void StudentManage::initStuInfo(){
@@ -61,9 +60,13 @@ void StudentManage::initStuInfo(){
     stu[2].score[1] = 88;
     stu[2].score[2] = 95;
     calcAverage(2);
+
     
     stuCount = 3;
     calcTotalAverage();
+
+    cout << "初始化成功!" << endl;
+    displayAll();
     saveChangeToFile();  // 自动持久化，下次启动直接加载
 }
 
@@ -71,7 +74,7 @@ void StudentManage::initStuInfo(){
 //计算第index个学生的平均成绩
 void StudentManage::calcAverage(int index)
 {
-    stu[index].average = (stu[index].score[0] + stu[index].score[1] + stu[index].score[2]) / 3;
+    stu[index].average = (stu[index].score[0] + stu[index].score[1] + stu[index].score[2]) / 3.0;
 }
 
 //计算所有学生的平均成绩
@@ -131,7 +134,7 @@ void StudentManage::saveChangeToFile()
     fout << stuCount << endl;
     for(int i = 0; i < stuCount; i++)
     {
-        fout << stu[i].id << " " << stu[i].name << " " << stu[i].score[0] << " " << stu[i].score[1] << " " << stu[i].score[2] << " " << stu[i].average << endl;
+        fout << stu[i].name << " " << stu[i].id << " " << stu[i].score[0] << " " << stu[i].score[1] << " " << stu[i].score[2] << " " << stu[i].average << endl;
     }
     fout.close();
 }
@@ -162,7 +165,7 @@ void StudentManage::loadChangeFromFile()
     }
     
     //检测文件是否为空
-    fin.seekg(0, ios::end);
+    fin.seekg(0, ios::end);//移动文件指针到文件末尾
     if(fin.tellg() == 0)
     {
         stuCount = 0;
@@ -171,6 +174,7 @@ void StudentManage::loadChangeFromFile()
         fin.close();
         return;
     }
+    fin.seekg(0, ios::beg);//移动文件指针到文件开头,缺少会导致无法读取student.txt文件数据
 
     fin >> stuCount;
     if(stuCount < 0) {
@@ -274,6 +278,7 @@ void StudentManage::displayAll()
     if(stuCount == 0)
     {
         cout << "暂无学生信息" << endl;
+        cout << endl;
         return;
     }
     cout << "学生信息如下:" << endl;
@@ -305,16 +310,19 @@ void StudentManage::deleteStudent()
         cout << "该学号不存在,无法删除" << endl;
         return;
     }
-
+     
+    
+    saveDeleteToFile(stu[index]);//先保存到文件delete.txt，在后移，不然写入 delete.txt 的是下一个学生的信息
+   
     //数组中删除，后面的元素前移
     for(int i = index; i < stuCount - 1; i++)
     {
         stu[i] = stu[i + 1];
     }
+    
     stuCount--;
     calcTotalAverage();
     
-    saveDeleteToFile(stu[index]);//保存到文件delete.txt
     cout << "删除成功,已将删除信息保存到delete.txt" << endl;
     saveChangeToFile();//保存到文件student.txt
 }

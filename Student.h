@@ -45,7 +45,6 @@ public:
     //初始化学生信息
     void initStuInfo();
 
-
     //核心功能接口
     void addStudent();      // 1.添加学生
     void displayAll();      // 2.显示所有学生
