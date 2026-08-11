@@ -4,6 +4,12 @@ StudentManage::StudentManage()
 {
     stuCount = 0;
     totalAverage = 0;
+
+    for(int i = 0; i < 100; i++)
+    {
+        strcpy(stu[i].school, "重庆工商大学");
+    }
+
     //初始化,并自动从文件中读取数据
     loadChangeFromFile();
 
@@ -43,6 +49,7 @@ void StudentManage::initStuInfo(){
     stu[0].score[0] = 85;
     stu[0].score[1] = 90;
     stu[0].score[2] = 88;
+    strcpy(stu[0].school, "重庆工商大学");
     calcAverage(0);
     
     // 学生2
@@ -51,6 +58,7 @@ void StudentManage::initStuInfo(){
     stu[1].score[0] = 78;
     stu[1].score[1] = 82;
     stu[1].score[2] = 80;
+    strcpy(stu[1].school, "重庆工商大学");
     calcAverage(1);
     
     // 学生3
@@ -59,6 +67,7 @@ void StudentManage::initStuInfo(){
     stu[2].score[0] = 92;
     stu[2].score[1] = 88;
     stu[2].score[2] = 95;
+    strcpy(stu[2].school, "重庆工商大学");
     calcAverage(2);
 
     
@@ -66,7 +75,7 @@ void StudentManage::initStuInfo(){
     calcTotalAverage();
 
     cout << "初始化成功!" << endl;
-    displayAll();
+    //displayAll();
     saveChangeToFile();  // 自动持久化，下次启动直接加载
 }
 
@@ -185,7 +194,8 @@ void StudentManage::loadChangeFromFile()
     }
     for(int i = 0; i < stuCount; i++)
     {
-        fin >> stu[i].id >> stu[i].name >> stu[i].score[0] >> stu[i].score[1] >> stu[i].score[2] >> stu[i].average;
+        fin >> stu[i].name >> stu[i].id >> stu[i].score[0] >> stu[i].score[1] >> stu[i].score[2] >> stu[i].average;
+        strcpy(stu[i].school, "重庆工商大学");
     }
     fin.close();
     calcTotalAverage();
@@ -204,13 +214,14 @@ void StudentManage::loadDeleteFromFile()
         return;
     }
     cout << "被删除的学生信息如下:" << endl;
-    cout << "姓名\t学号\t语文\t数学\t英语\t平均成绩" << endl;
+    cout << "姓名\t学号\t语文\t数学\t英语\t平均成绩\t学校" << endl;
     StuInfo temp;
     bool hasData = false;
     while(fin >> temp.name >> temp.id >> temp.score[0] >> temp.score[1] >> temp.score[2] >> temp.average)
     {
         hasData = true;//有数据
-        cout << temp.name << "\t" << temp.id << "\t" << temp.score[0] << "\t" << temp.score[1] << "\t" << temp.score[2] << "\t" << temp.average << endl;
+        strcpy(temp.school, "重庆工商大学");
+        cout << temp.school << "\t" <<temp.name << "\t" << temp.id << "\t" << temp.score[0] << "\t" << temp.score[1] << "\t" << temp.score[2] << "\t" << temp.average << endl;
     }
     if(!hasData)
     {
@@ -255,13 +266,20 @@ void StudentManage::addStudent(){
 
     strcpy(stu[stuCount].id, id);
     strcpy(stu[stuCount].name, name);
+    strcpy(stu[stuCount].school, "重庆工商大学");
 
-    cout << "请输入语文成绩:" ;
+    do {
+    cout << "请输入语文成绩(0-100):";
     cin >> stu[stuCount].score[0];
-    cout << "请输入数学成绩:" ;
+    } while(stu[stuCount].score[0] < 0 || stu[stuCount].score[0] > 100);
+    do {
+    cout << "请输入数学成绩(0-100):";
     cin >> stu[stuCount].score[1];
-    cout << "请输入英语成绩:" ;
+    } while(stu[stuCount].score[1] < 0 || stu[stuCount].score[1] > 100);
+    do {
+    cout << "请输入英语成绩(0-100):";
     cin >> stu[stuCount].score[2];
+    } while(stu[stuCount].score[2] < 0 || stu[stuCount].score[2] > 100);
 
     calcAverage(stuCount);
     stuCount++;
@@ -282,10 +300,10 @@ void StudentManage::displayAll()
         return;
     }
     cout << "学生信息如下:" << endl;
-    cout << "姓名\t学号\t语文\t数学\t英语\t平均成绩" << endl;
+    cout << "学校\t\t姓名\t学号\t语文\t数学\t英语\t平均成绩" << endl;
     for(int i = 0; i < stuCount; i++)
     {
-        cout << stu[i].name << "\t" << stu[i].id << "\t" << stu[i].score[0] << "\t" << stu[i].score[1] << "\t" << stu[i].score[2] << "\t" << stu[i].average << endl;
+        cout << stu[i].school << "\t" << stu[i].name << "\t" << stu[i].id << "\t" << stu[i].score[0] << "\t" << stu[i].score[1] << "\t" << stu[i].score[2] << "\t" << stu[i].average << endl;
     }
     cout << endl;
     cout << "总平均成绩:" << totalAverage << endl;
@@ -348,8 +366,8 @@ void StudentManage::modifyStudent()
     }
 
     cout << "当前学生信息如下:"<< endl;
-    cout << "姓名\t学号\t语文\t数学\t英语\t平均成绩" << endl;
-    cout << stu[index].name << "\t" << stu[index].id << "\t" << stu[index].score[0] << "\t" << stu[index].score[1] << "\t" << stu[index].score[2] << "\t" << stu[index].average << endl;
+    cout << "学校\t\t姓名\t学号\t语文\t数学\t英语\t平均成绩" << endl;
+    cout << stu[index].school << "\t" << stu[index].name << "\t" << stu[index].id << "\t" << stu[index].score[0] << "\t" << stu[index].score[1] << "\t" << stu[index].score[2] << "\t" << stu[index].average << endl;
     
     int choice;
     while(1)
@@ -377,16 +395,22 @@ void StudentManage::modifyStudent()
                 }
                 break;
             case 3:
-                cout << "请输入新的语文成绩:" ;
-                cin >> stu[index].score[0];
+                do {
+                    cout << "请输入新的语文成绩(0-100):";
+                    cin >> stu[index].score[0];
+                } while(stu[index].score[0] < 0 || stu[index].score[0] > 100);
                 break;
             case 4:
-                cout << "请输入新的数学成绩:" ;
-                cin >> stu[index].score[1];
+                do {
+                    cout << "请输入新的数学成绩(0-100):";
+                    cin >> stu[index].score[1];
+                } while(stu[index].score[1] < 0 || stu[index].score[1] > 100);
                 break;
             case 5:
-                cout << "请输入新的英语成绩:" ;
-                cin >> stu[index].score[2];
+                do {
+                    cout << "请输入新的英语成绩(0-100):";
+                    cin >> stu[index].score[2];
+                } while(stu[index].score[2] < 0 || stu[index].score[2] > 100);
                 break;
             case 0:
                 calcAverage(index);
@@ -425,8 +449,8 @@ void StudentManage::searchStudent()
                 int index = findStuById(id);
                 if(index != -1)
                 {
-                    cout << "姓名\t学号\t语文\t数学\t英语\t平均成绩" << endl;
-                    cout << stu[index].name << "\t" << stu[index].id << "\t" << stu[index].score[0] << "\t" << stu[index].score[1] << "\t" << stu[index].score[2] << "\t" << stu[index].average << endl;
+                    cout << "学校\t\t姓名\t学号\t语文\t数学\t英语\t平均成绩" << endl;
+                    cout << stu[index].school << "\t" << stu[index].name << "\t" << stu[index].id << "\t" << stu[index].score[0] << "\t" << stu[index].score[1] << "\t" << stu[index].score[2] << "\t" << stu[index].average << endl;
                 }
                 else
                 {

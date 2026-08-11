@@ -12,6 +12,7 @@ class StuInfo
 public:
     char name[20];
     char id[20];
+    char school[20];
     //3门学科
     int score[3];
     //单个学生平均分
@@ -36,7 +37,6 @@ public:
     void saveDeleteToFile(const StuInfo &s);//将删除的学生信息保存到文件delete.txt中
     // void loadDeleteFromFile();//从文件delete.txt中读取删除的学生信息
 
-public:
     StudentManage();
     ~StudentManage();
 
