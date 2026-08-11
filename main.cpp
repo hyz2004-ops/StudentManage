@@ -81,8 +81,11 @@ int main() {
             case 9:
                 stu.initStuInfo();
                 break;
-            case 10:                              // 新增
+            case 10:                             
                 stu.changeAdminPassword(admin);
+                break;
+            case 11:
+                stu.displayFailStudents();
                 break;
             case 0:
                 stu.exitSystem();

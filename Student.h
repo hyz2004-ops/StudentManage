@@ -58,7 +58,7 @@ public:
 
     //显示菜单
     void showMenu();
-    // 新增：修改管理员密码（封装在系统类中，方便统一管理）
+    // 10.新增：修改管理员密码（封装在系统类中，方便统一管理）
     void changeAdminPassword(Admin &admin);
     //初始化学生信息
     void initStuInfo();
@@ -75,6 +75,8 @@ public:
     void loadDeleteFromFile();  // 7.显示delete.txt中的删除记录
 
     void clearFile();//8.清空student.txt和delete.txt
+
+    void displayFailStudents();  // 11.打印不及格学生人数及学科分数
 
     void exitSystem(); //0.退出系统
 

@@ -77,6 +77,7 @@ void StudentManage::showMenu()
     cout << "8.清空delete.txt和delete.txt文件" << endl;
     cout << "9.初始化学生成绩" << endl;
     cout << "10.修改管理员密码" << endl;
+    cout << "11.打印不及格学生信息" << endl;
     cout << "0.退出系统 " << endl;
     cout << endl;
 }
@@ -541,6 +542,71 @@ void StudentManage::clearFile()
     totalAverage = 0;
 
     cout << "已清空文件" << endl;
+}
+
+//11.打印不及格学生人数及不及格学科分数
+void StudentManage::displayFailStudents()
+{
+    if(stuCount == 0)
+    {
+        cout << "暂无学生信息" << endl;
+        return;
+    }
+
+    int failCount = 0;
+    const char* subjects[] = {"语文", "数学", "英语"};
+
+    // 第一遍遍历：统计不及格人数
+    for(int i = 0; i < stuCount; i++)
+    {
+        for(int j = 0; j < 3; j++)
+        {
+            if(stu[i].score[j] < 60)
+            {
+                failCount++;
+                break;  // 该学生已计入，跳出内层循环
+            }
+        }
+    }
+
+    if(failCount == 0)
+    {
+        cout << "所有学生成绩均合格，无不及格学生" << endl;
+        return;
+    }
+
+    cout << "======================================" << endl;
+    cout << "不及格学生人数: " << failCount << " 人 "  << endl;
+    cout << "--------------------------------------" << endl;
+
+    // 第二遍遍历：打印详细信息
+    for(int i = 0; i < stuCount; i++)
+    {
+        bool hasFail = false;
+        for(int j = 0; j < 3; j++)
+        {
+            if(stu[i].score[j] < 60)
+            {
+                hasFail = true;
+                break;
+            }
+        }
+
+        if(hasFail)
+        {
+            cout << "姓名: " << stu[i].name << "\t学号: " << stu[i].id << endl;
+            cout << "不及格学科: ";
+            for(int j = 0; j < 3; j++)
+            {
+                if(stu[i].score[j] < 60)
+                {
+                    cout << subjects[j] << "(" << stu[i].score[j] << "分) ";
+                }
+            }
+            cout << endl;
+        }
+    }
+    cout << "======================================" << endl;
 }
 
 //0.退出系统
