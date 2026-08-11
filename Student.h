@@ -6,6 +6,22 @@
 #include<fstream>
 using namespace std;
 
+
+#define MAX_STU 100
+
+//管理员类
+class Admin
+{
+private:
+    char username[20];
+    char password[20];
+public:
+    Admin();  // 默认构造：初始化账号密码
+    
+    bool login(const char* user, const char* pwd) const;  // 登录验证
+    void changePassword(const char* oldPwd, const char* newPwd);  // 修改密码
+    const char* getUsername() const;
+};
 //单个学生信息类
 class StuInfo
 {
@@ -23,7 +39,7 @@ public:
 class StudentManage
 {
 public:
-    StuInfo stu[100];
+    StuInfo stu[MAX_STU];
     int stuCount;
     double totalAverage;
     
@@ -42,6 +58,8 @@ public:
 
     //显示菜单
     void showMenu();
+    // 新增：修改管理员密码（封装在系统类中，方便统一管理）
+    void changeAdminPassword(Admin &admin);
     //初始化学生信息
     void initStuInfo();
 

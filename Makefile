@@ -7,7 +7,7 @@ CXX      = g++
 CXXFLAGS = -Wall -Wextra -std=c++11 -g
 
 # 目标可执行文件名
-TARGET   = student_manage
+TARGET   = Mystu
 
 # 源文件与目标文件
 SRCS     = main.cpp Student.cpp

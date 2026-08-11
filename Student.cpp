@@ -22,6 +22,47 @@ StudentManage::~StudentManage()
 }
 
 
+
+// Admin 类实现
+Admin::Admin()
+{
+    strcpy(username, "admin");
+    strcpy(password, "123456");
+}
+
+bool Admin::login(const char* user, const char* pwd) const
+{
+    return (strcmp(username, user) == 0 && strcmp(password, pwd) == 0);
+}
+
+void Admin::changePassword(const char* oldPwd, const char* newPwd)
+{
+    if (strcmp(password, oldPwd) != 0)
+    {
+        cout << "原密码错误，修改失败" << endl;
+        return;
+    }
+    strcpy(password, newPwd);
+    cout << "密码修改成功" << endl;
+}
+
+const char* Admin::getUsername() const
+{
+    return username;
+}
+
+
+// 学生管理系统新增：修改管理员密码接口
+void StudentManage::changeAdminPassword(Admin &admin)
+{
+    char oldPwd[20], newPwd[20];
+    cout << "请输入原密码: ";
+    cin >> oldPwd;
+    cout << "请输入新密码: ";
+    cin >> newPwd;
+    admin.changePassword(oldPwd, newPwd);
+}
+
 //功能显示菜单
 void StudentManage::showMenu()
 {
@@ -35,6 +76,7 @@ void StudentManage::showMenu()
     cout << "7.读取delete.txt文件" << endl;
     cout << "8.清空delete.txt和delete.txt文件" << endl;
     cout << "9.初始化学生成绩" << endl;
+    cout << "10.修改管理员密码" << endl;
     cout << "0.退出系统 " << endl;
     cout << endl;
 }
