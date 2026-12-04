@@ -1,38 +1,38 @@
-# ============================================
-# 学生成绩管理系统 Makefile
-# ============================================
-
-# 编译器设置
+# 编译器设置（-Iinclude 让源文件中的 #include "xxx.h" 直接可用）
 CXX      = g++
-CXXFLAGS = -Wall -Wextra -std=c++11 -g
+INCDIR   = include
+CXXFLAGS = -Wall -Wextra -std=c++11 -g -I$(INCDIR)
+
+# 目录设置
+SRCDIR   = src
+OBJDIR   = build
+BINDIR   = bin
 
 # 目标可执行文件名
-TARGET   = Mystu
+TARGET   = $(BINDIR)/Mystu
 
-# 源文件与目标文件
-SRCS     = main.cpp Student.cpp
-OBJS     = $(SRCS:.cpp=.o)
+# 自动收集源文件与头文件
+SRCS     = $(wildcard $(SRCDIR)/*.cpp)
+OBJS     = $(patsubst $(SRCDIR)/%.cpp,$(OBJDIR)/%.o,$(SRCS))
+HEADS    = $(wildcard $(INCDIR)/*.h)
 
-# ============================================
+
 # 默认目标：编译生成可执行文件
-# ============================================
 all: $(TARGET)
 
 # 链接：将所有 .o 文件链接成可执行文件
-$(TARGET): $(OBJS)
+$(TARGET): $(OBJS) | $(BINDIR)
 	$(CXX) $(CXXFLAGS) -o $@ $^
 
-# 编译规则：.cpp -> .o
-# Student.o 同时依赖 Student.h（头文件改动时自动重编译）
-main.o: main.cpp Student.h
+# 编译规则：src/xxx.cpp -> build/xxx.o（任一头文件改动时全部重编译）
+$(OBJDIR)/%.o: $(SRCDIR)/%.cpp $(HEADS) | $(OBJDIR)
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
-Student.o: Student.cpp Student.h
-	$(CXX) $(CXXFLAGS) -c $< -o $@
+# 自动创建输出目录
+$(BINDIR) $(OBJDIR):
+	mkdir -p $@
 
-# ============================================
-# 实用目标
-# ============================================
+
 
 # 运行程序
 run: $(TARGET)
@@ -40,11 +40,11 @@ run: $(TARGET)
 
 # 清理编译产物
 clean:
-	rm -f $(OBJS) $(TARGET)
+	rm -rf $(OBJDIR) $(TARGET)
 
 # 彻底清理（包括数据文件）
 distclean: clean
-	rm -f student.txt delete.txt
+	rm -f student.txt delete.txt admin.txt
 
-# 伪目标（不生成同名文件）
+# 伪目标
 .PHONY: all run clean distclean

@@ -1,0 +1,11 @@
+# 编译产物
+build/
+bin/
+*.o
+*.exe
+
+# 运行时生成的数据文件
+student.txt
+delete.txt
+admin.txt
+.vscode/
